@@ -2,7 +2,6 @@
    Palette: Seetiefe, Nebel, Lagune, Himbeere (nur für Herzen), Ufer.
    Fonts are self-hosted (no Google requests – DSGVO). */
 
-@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -18,7 +17,7 @@
   --ufer: #b9cfcb;
   --text-leise: #4b6268;
   --glas: rgba(255, 255, 255, 0.62);
-  --serif: "Instrument Serif", "New York", Georgia, serif;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
   --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --max: 1120px;
 }
@@ -251,3 +250,11 @@ h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .4rem; }
 .btn-outline:hover { border-color: var(--seetiefe); color: var(--seetiefe); }
 button.btn { border: 0; }
 button.btn-outline { border: 1px solid var(--ufer); }
+
+/* ---------- headings: ui-serif (New York on Apple devices, like in the app), Georgia elsewhere ---------- */
+.hero h1 { font-weight: 600; font-size: clamp(2.8rem, 6.2vw, 5.4rem); line-height: 1.04; letter-spacing: -0.02em; }
+h2 { font-weight: 600; font-size: clamp(2.1rem, 3.9vw, 3.1rem); line-height: 1.1; letter-spacing: -0.015em; }
+.price { font-weight: 600; }
+.page-head h1 { font-weight: 600; font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.015em; }
+.count-number { font-weight: 600; font-size: clamp(4.5rem, 11vw, 8.5rem); line-height: .95; }
+.count-first { font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.06; letter-spacing: -0.015em; }

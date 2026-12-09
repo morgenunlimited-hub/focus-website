@@ -79,10 +79,22 @@
           <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="du@beispiel.de">
 
           <label for="wl-city">Wo wohnst du?</label>
-          <select id="wl-city" name="city">
-            <option>Konstanz</option>
-            <option>Andere Stadt</option>
-          </select>
+          <input id="wl-city" name="city" type="text" list="wl-cities" placeholder="z. B. Konstanz" autocomplete="address-level2" maxlength="40" required>
+          <datalist id="wl-cities">
+            <option value="Konstanz"></option>
+            <option value="Kreuzlingen"></option>
+            <option value="Singen"></option>
+            <option value="Radolfzell"></option>
+            <option value="Friedrichshafen"></option>
+            <option value="Ravensburg"></option>
+            <option value="Freiburg"></option>
+            <option value="Stuttgart"></option>
+            <option value="Tübingen"></option>
+            <option value="Heidelberg"></option>
+            <option value="Karlsruhe"></option>
+            <option value="Mannheim"></option>
+            <option value="Ulm"></option>
+          </datalist>
 
           <div class="hp" aria-hidden="true">
             <label for="wl-website">Website</label>
@@ -244,6 +256,12 @@
       form.email.focus();
       return;
     }
+    const city = form.city.value.trim();
+    if (!/^\p{L}[\p{L} .'-]{1,39}$/u.test(city)) {
+      message.textContent = "Bitte gib deine Stadt ein.";
+      form.city.focus();
+      return;
+    }
     if (!document.getElementById("wl-consent").checked) {
       message.textContent = "Bitte setz den Haken, damit wir dir schreiben dürfen.";
       return;
@@ -255,7 +273,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email, city: form.city.value, ref: validRef, consent: true, website: form.website.value
+          email, city, ref: validRef, consent: true, website: form.website.value
         })
       });
       const data = await response.json().catch(() => ({}));

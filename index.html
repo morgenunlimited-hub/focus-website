@@ -30,10 +30,10 @@
       <h1 id="hero-title">Ein Match.<br>Voller Fokus.</h1>
       <p class="lead">Wenn ihr euch gegenseitig liked, pausiert für euch beide alles andere. Kein Nebenher-Schreiben, sondern ein echtes Gespräch.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#warteliste">Auf die Warteliste</a>
-        <a class="btn btn-quiet" href="#so-gehts">So funktioniert Oona</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/de/app/oona/id6843787824">Im App Store vorbestellen</a>
+        <a class="btn btn-quiet" href="#warteliste">Gratismonat sichern</a>
       </div>
-      <p class="soon">Start in Konstanz, bald im App Store für iPhone. Ab 18 Jahren.</p>
+      <p class="soon">Ab 28. Dezember im App Store für iPhone. Ab 18 Jahren.</p>
     </div>
     <div class="stage" role="img" aria-label="Viele unscharfe Profile, nur eines ist scharf und mit einem Schloss markiert: das eine Match, auf das du dich konzentrierst.">
         <span class="face" style="left:6%;top:8%;width:18%;height:18%;--c1:rgba(255,255,255,.45);--c2:#cfe3df;--c3:#7aa9a3"></span>
@@ -62,11 +62,11 @@
     <div class="wrap">
       <div class="waitlist-count" id="wl-count" hidden>
         <p class="count-number" id="wl-number">0</p>
-        <p class="count-label">Menschen aus Konstanz warten schon auf Oona.</p>
+        <p class="count-label">Menschen warten schon auf Oona.</p>
       </div>
       <div class="waitlist-count" id="wl-first">
         <p class="count-first">Sei von Anfang an dabei.</p>
-        <p class="count-label">Eine Dating-App ist nur so gut wie die Menschen darauf. Deshalb starten wir in einer Stadt: Konstanz.</p>
+        <p class="count-label">Eine Dating-App ist nur so gut wie die Menschen darauf. Je mehr in deiner Stadt mitmachen, desto besser wird Oona.</p>
       </div>
 
       <div class="waitlist-form-wrap">
@@ -79,7 +79,7 @@
           <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="du@beispiel.de">
 
           <label for="wl-city">Wo wohnst du?</label>
-          <input id="wl-city" name="city" type="text" list="wl-cities" placeholder="z. B. Konstanz" autocomplete="address-level2" maxlength="40" required>
+          <input id="wl-city" name="city" type="text" list="wl-cities" placeholder="Deine Stadt" autocomplete="address-level2" maxlength="40" required>
           <datalist id="wl-cities">
             <option value="Konstanz"></option>
             <option value="Kreuzlingen"></option>
@@ -94,6 +94,12 @@
             <option value="Karlsruhe"></option>
             <option value="Mannheim"></option>
             <option value="Ulm"></option>
+            <option value="München"></option>
+            <option value="Augsburg"></option>
+            <option value="Nürnberg"></option>
+            <option value="Frankfurt am Main"></option>
+            <option value="Berlin"></option>
+            <option value="Hamburg"></option>
           </datalist>
 
           <div class="hp" aria-hidden="true">
@@ -235,8 +241,7 @@
 
   fetch(COUNTER).then(r => r.ok ? r.json() : null).then(doc => {
     if (!doc || !doc.fields) return;
-    const cities = doc.fields.cities && doc.fields.cities.mapValue && doc.fields.cities.mapValue.fields || {};
-    const n = Number((cities.Konstanz && cities.Konstanz.integerValue) || 0);
+    const n = Number((doc.fields.count && doc.fields.count.integerValue) || 0);
     if (n < SHOW_COUNT_FROM) return;
     document.getElementById("wl-number").textContent = n.toLocaleString("de-DE");
     document.getElementById("wl-count").hidden = false;
